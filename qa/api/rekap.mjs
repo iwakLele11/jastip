@@ -105,8 +105,8 @@ await cek('RKP-07', 'Angka rekap identik dengan ringkasan keranjang di setiap la
     if (rk.total_pengembalian > 0) harus.push(`Dikembalikan: ${rupiah(rk.total_pengembalian)}`);
     harus.push({ belum_bayar: `*Mohon transfer DP: ${rupiah(rk.dp)}*`, lebih_bayar: `*Kelebihan bayar (akan dikembalikan): ${rupiah(rk.kelebihan_bayar)}*` }[rk.status] ?? `*Sisa pelunasan: ${rupiah(rk.sisa)}*`);
     k.barang.forEach((b, i) => {
-      if (b.kosong) harus.push(`${i + 1}. ${b.nama_barang} (Kosong, tidak ditagih)`);
-      else harus.push(`${i + 1}. ${b.nama_barang}`, `   ${b.qty} x ${rupiah(b.harga_jual_unit)} = ${rupiah(b.subtotal)}`);
+      if (b.kosong) harus.push(`${b.nama_barang} (Kosong, tidak ditagih)`);
+      else harus.push(`${b.nama_barang}`, `   ${b.qty} x ${rupiah(b.harga_jual_unit)} = ${rupiah(b.subtotal)}`);
     });
     for (const h of harus) if (!ada(h)) salah.push(`${status}: baris "${h}" tidak ada`);
     if (rk.total_pembayaran === 0 && rk.total_pengembalian === 0 && /Sudah dibayar/.test(t)) salah.push(`${status}: Sudah dibayar muncul tanpa pembayaran`);

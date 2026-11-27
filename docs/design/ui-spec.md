@@ -1149,9 +1149,9 @@ Rekap dibuat oleh API (satu sumber untuk web dan aplikasi mobile nanti). Front-e
 Customer: {nama} ({no WA})
 Alamat: {alamat}                 (hanya jika alamat terisi)
 
-{n}. {nama barang}
+{nama barang}
    {qty} x {harga/unit} = {subtotal}
-{n}. {nama barang} (Kosong, tidak ditagih)
+{nama barang} (Kosong, tidak ditagih)
 
 *Total: {total}*
 DP {dp%}: {dp}
@@ -1163,7 +1163,7 @@ Terimakasih 💕
 
 **Aturan:**
 - Baris `Alamat: {alamat}` hanya muncul jika alamat customer terisi (dilewati kalau kosong).
-- Baris barang Kosong tetap bernomor, tanpa baris qty/harga.
+- Barang tanpa penomoran. Barang Kosong tanpa baris qty/harga.
 - `DP {dp%}: {dp}` persen dan nominal (sama di semua status).
 - Garis pemisah `————————————————` (16 em-dash) selalu muncul setelah baris DP, sebelum bagian pembayaran.
 - `Sudah dibayar: {Σ pembayaran}` muncul kalau ada pembayaran atau pengembalian dana.
@@ -1189,11 +1189,11 @@ Belum bayar (A + B + C, belum ada pembayaran):
 *REKAP JASTIP - Open PO Australia Nov 2026*
 Customer: Rina (081234567890)
 
-1. Barang A
+Barang A
    2 x Rp359.000 = Rp718.000
-2. Barang B
+Barang B
    3 x Rp128.000 = Rp384.000
-3. Barang C
+Barang C
    1 x Rp1.833.000 = Rp1.833.000
 
 *Total: Rp2.935.000*
@@ -1249,10 +1249,10 @@ Lebih bayar (QA langkah 4, Barang B ditandai Kosong):
 *REKAP JASTIP - Open PO Australia Nov 2026*
 Customer: Rina (081234567890)
 
-1. Barang A
+Barang A
    2 x Rp359.000 = Rp718.000
-2. Barang B (Kosong, tidak ditagih)
-3. Barang C
+Barang B (Kosong, tidak ditagih)
+Barang C
    1 x Rp1.833.000 = Rp1.833.000
 
 *Total: Rp2.551.000*

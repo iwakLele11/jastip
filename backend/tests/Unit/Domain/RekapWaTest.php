@@ -27,18 +27,18 @@ final class RekapWaTest extends TestCase
         . "a.n. Mira Putri\n";
     private const SALAM = 'Terimakasih 💕';
 
-    private const BARANG_ABC = "1. Barang A\n"
+    private const BARANG_ABC = "Barang A\n"
         . "   2 x Rp359.000 = Rp718.000\n"
-        . "2. Barang B\n"
+        . "Barang B\n"
         . "   3 x Rp128.000 = Rp384.000\n"
-        . "3. Barang C\n"
+        . "Barang C\n"
         . "   1 x Rp1.833.000 = Rp1.833.000\n"
         . "\n";
 
-    private const BARANG_B_KOSONG = "1. Barang A\n"
+    private const BARANG_B_KOSONG = "Barang A\n"
         . "   2 x Rp359.000 = Rp718.000\n"
-        . "2. Barang B (Kosong, tidak ditagih)\n"
-        . "3. Barang C\n"
+        . "Barang B (Kosong, tidak ditagih)\n"
+        . "Barang C\n"
         . "   1 x Rp1.833.000 = Rp1.833.000\n"
         . "\n";
 
@@ -197,7 +197,7 @@ final class RekapWaTest extends TestCase
             new RekapItem("Barang\r\nA ", 1, 1_000, 1_000, false),
         ], CartCalculator::summarize(1_000, 5_000, 0, 0));
 
-        self::assertStringStartsWith("*REKAP JASTIP - PO Nov*\nCustomer: Rina Sari (081234567890)\n\n1. Barang A\n", $text);
+        self::assertStringStartsWith("*REKAP JASTIP - PO Nov*\nCustomer: Rina Sari (081234567890)\n\nBarang A\n", $text);
         foreach (explode("\n", $text) as $line) {
             self::assertSame(rtrim($line), $line, 'Tidak boleh ada spasi di akhir baris');
             self::assertSame(0, substr_count($line, '*') % 2, 'Pasangan * harus di satu baris: ' . $line);

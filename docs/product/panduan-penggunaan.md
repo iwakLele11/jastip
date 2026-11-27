@@ -264,10 +264,10 @@ bayar + nomor rekening, tanpa baris status:
 Customer: Rina (0812xxxxxxxx)
 Alamat: Jl. Melati No. 5, Jakarta
 
-1. Barang A
+Barang A
    2 x Rp359.000 = Rp718.000
-2. Barang B (Kosong)
-3. Barang C
+Barang B (Kosong)
+Barang C
    1 x Rp1.833.000 = Rp1.833.000
 
 *Total: Rp2.551.000*

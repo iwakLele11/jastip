@@ -11,9 +11,9 @@ namespace Jastip\Domain;
  *   Customer: {nama} ({no WA})
  *   Alamat: {alamat}        (hanya jika alamat terisi)
  *
- *   {n}. {nama barang}
+ *   {nama barang}
  *      {qty} x {harga/unit} = {subtotal}
- *   {n}. {nama barang} (Kosong, tidak ditagih)
+ *   {nama barang} (Kosong, tidak ditagih)
  *
  *   *Total: {total}*
  *   DP {dp%}: {dp}
@@ -66,13 +66,14 @@ final class RekapWa
         }
         $lines[] = '';
 
-        foreach ($items as $i => $item) {
-            $nomor = ($i + 1) . '. ' . self::singleLine($item->namaBarang);
+        foreach ($items as $item) {
+            // Nama barang tanpa penomoran.
+            $nama = self::singleLine($item->namaBarang);
             if ($item->kosong) {
-                $lines[] = $nomor . ' (Kosong, tidak ditagih)';
+                $lines[] = $nama . ' (Kosong, tidak ditagih)';
                 continue;
             }
-            $lines[] = $nomor;
+            $lines[] = $nama;
             $lines[] = sprintf(
                 '%s%d x %s = %s',
                 self::INDENT,

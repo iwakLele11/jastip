@@ -8,8 +8,8 @@ namespace Jastip\Domain;
  * Teks rekap WA per customer per Open PO, persis ui-spec §9.6:
  *
  *   *REKAP JASTIP - {nama Open PO}*
- *   Customer: {nama} ({no WA})
- *   Alamat: {alamat}        (hanya jika alamat terisi)
+ *   {nama} ({no WA})
+ *   {alamat}        (hanya jika alamat terisi)
  *
  *   {nama barang}
  *      {qty} x {harga/unit} = {subtotal}
@@ -58,11 +58,11 @@ final class RekapWa
     ): string {
         $lines = [
             '*REKAP JASTIP - ' . self::singleLine($namaOpenPo) . '*',
-            'Customer: ' . self::singleLine($namaCustomer) . ' (' . $noWaTampil . ')',
+            self::singleLine($namaCustomer) . ' (' . $noWaTampil . ')',
         ];
         // Alamat opsional: baris hanya muncul jika terisi (bukan kosong/spasi saja).
         if ($alamat !== null && self::singleLine($alamat) !== '') {
-            $lines[] = 'Alamat: ' . self::singleLine($alamat);
+            $lines[] = self::singleLine($alamat);
         }
         $lines[] = '';
 

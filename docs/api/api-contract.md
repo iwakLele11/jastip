@@ -699,11 +699,11 @@ Selalu diizinkan. Status bisa kembali ke Lebih bayar. `200` objek keranjang.
 
 `200`
 ```json
-{ "data": { "teks": "*REKAP JASTIP - Open PO Australia Nov 2026*\nCustomer: Rina (081234567890)\n\n1. Barang A\n   2 x Rp359.000 = Rp718.000\n…" } }
+{ "data": { "teks": "*REKAP JASTIP - Open PO Australia Nov 2026*\nRina (081234567890)\n\nBarang A\n   2 x Rp359.000 = Rp718.000\n…" } }
 ```
 Format persis ui-spec §9.6 (sumber kebenaran untuk kata-kata; contoh di scope-mvp.md adalah draf awal):
 
-- Judul `*REKAP JASTIP - {nama PO}*`, baris `Customer: {nama} ({no_wa_tampil})`, lalu `Alamat: {alamat}` hanya jika alamat customer terisi (dilewati kalau kosong), baris kosong.
+- Judul `*REKAP JASTIP - {nama PO}*`, baris `{nama} ({no_wa_tampil})`, lalu `{alamat}` hanya jika alamat customer terisi (dilewati kalau kosong), baris kosong.
 - Barang ditulis sesuai urutan `barang`, tanpa penomoran. Baris qty diindentasi 3 spasi: `{qty} x {Rp unit} = {Rp subtotal}`. Barang Kosong: `{nama} (Kosong, tidak ditagih)` tanpa baris qty.
 - Baris kosong, `*Total: {total}*`, `DP {dp_persen}%: {dp}` (persen koma desimal, mis. `DP 37,5%`, diikuti nominal DP), lalu garis pemisah `————————————————`.
 - `Sudah dibayar: {total_pembayaran}` jika ada pembayaran atau pengembalian dana. `Dikembalikan: {total_pengembalian}` jika ada pengembalian dana.

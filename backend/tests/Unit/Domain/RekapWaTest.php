@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 final class RekapWaTest extends TestCase
 {
     private const HEADER = "*REKAP JASTIP - Open PO Australia Nov 2026*\n"
-        . "Customer: Rina (081234567890)\n"
+        . "Rina (081234567890)\n"
         . "\n";
 
     // Garis pemisah antara baris DP dan bagian pembayaran.
@@ -160,7 +160,7 @@ final class RekapWaTest extends TestCase
         // Total Rp0 = Lunas (dana diterima = total). Tetap pakai format lunas, bukan ajakan bayar.
         self::assertSame(
             "*REKAP JASTIP - PO*\n"
-            . "Customer: Rina (081234567890)\n"
+            . "Rina (081234567890)\n"
             . "\n"
             . "*Total: Rp0*\n"
             . "DP 50%: Rp0\n"
@@ -176,18 +176,17 @@ final class RekapWaTest extends TestCase
     {
         $text = RekapWa::text('PO', 'Rina', '081234567890', 'Jl. Melati No. 5, Jakarta', [], CartCalculator::summarize(0, 5_000, 0, 0));
         self::assertStringStartsWith(
-            "*REKAP JASTIP - PO*\nCustomer: Rina (081234567890)\nAlamat: Jl. Melati No. 5, Jakarta\n\n",
+            "*REKAP JASTIP - PO*\nRina (081234567890)\nJl. Melati No. 5, Jakarta\n\n",
             $text,
         );
     }
 
     public function testAlamatTidakTampilJikaKosong(): void
     {
-        // null dan string kosong/spasi: baris "Alamat:" tidak muncul sama sekali.
+        // null dan string kosong/spasi: baris alamat tidak muncul sama sekali.
         foreach ([null, '', '   '] as $alamat) {
             $text = RekapWa::text('PO', 'Rina', '081234567890', $alamat, [], CartCalculator::summarize(0, 5_000, 0, 0));
-            self::assertStringNotContainsString('Alamat:', $text);
-            self::assertStringStartsWith("*REKAP JASTIP - PO*\nCustomer: Rina (081234567890)\n\n", $text);
+            self::assertStringStartsWith("*REKAP JASTIP - PO*\nRina (081234567890)\n\n", $text);
         }
     }
 
@@ -197,7 +196,7 @@ final class RekapWaTest extends TestCase
             new RekapItem("Barang\r\nA ", 1, 1_000, 1_000, false),
         ], CartCalculator::summarize(1_000, 5_000, 0, 0));
 
-        self::assertStringStartsWith("*REKAP JASTIP - PO Nov*\nCustomer: Rina Sari (081234567890)\n\nBarang A\n", $text);
+        self::assertStringStartsWith("*REKAP JASTIP - PO Nov*\nRina Sari (081234567890)\n\nBarang A\n", $text);
         foreach (explode("\n", $text) as $line) {
             self::assertSame(rtrim($line), $line, 'Tidak boleh ada spasi di akhir baris');
             self::assertSame(0, substr_count($line, '*') % 2, 'Pasangan * harus di satu baris: ' . $line);

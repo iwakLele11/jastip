@@ -14,7 +14,7 @@ const BARANG = {
 
 /** Teks rekap WA persis ui-spec §9.6. */
 const rekap = ({ po, customer, wa, barang, bawah }) =>
-  [`*REKAP JASTIP - ${po}*`, `Customer: ${customer} (${wa})`, '', ...barang, '', ...bawah].join('\n');
+  [`*REKAP JASTIP - ${po}*`, `${customer} (${wa})`, '', ...barang, '', ...bawah].join('\n');
 
 const ringkasan = (page) => page.locator('[data-ringkasan-keranjang]');
 

@@ -111,7 +111,7 @@ Keranjang A + B + C:
 
 ```
 *REKAP JASTIP - Open PO Australia Nov 2026*
-Customer: Rina (0812xxxxxxxx)
+Rina (0812xxxxxxxx)
 
 Barang A
    2 x Rp359.000 = Rp718.000

@@ -261,8 +261,8 @@ bayar + nomor rekening, tanpa baris status:
 
 ```
 *REKAP JASTIP - Open PO Australia Nov 2026*
-Customer: Rina (0812xxxxxxxx)
-Alamat: Jl. Melati No. 5, Jakarta
+Rina (0812xxxxxxxx)
+Jl. Melati No. 5, Jakarta
 
 Barang A
    2 x Rp359.000 = Rp718.000

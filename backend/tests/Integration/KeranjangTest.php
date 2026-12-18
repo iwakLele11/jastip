@@ -11,7 +11,7 @@ namespace Jastip\Tests\Integration;
 final class KeranjangTest extends IntegrationTestCase
 {
     private const HEADER = "*REKAP JASTIP - Open PO Australia Nov 2026*\n"
-        . "Customer: Rina (081234567890)\n"
+        . "Rina (081234567890)\n"
         . "\n";
 
     private const BARANG_ABC = "1. Barang A\n"
@@ -335,7 +335,7 @@ final class KeranjangTest extends IntegrationTestCase
         $lama = $this->ok($this->call('GET', self::cartPath($poLama, $rina)));
         self::assertTrue($lama['customer']['diarsipkan']);
         self::assertSame(718_000, $lama['ringkasan']['total']);
-        self::assertStringContainsString('Customer: Rina (081234567890)', $this->rekap($poLama, $rina));
+        self::assertStringContainsString('Rina (081234567890)', $this->rekap($poLama, $rina));
         $this->pay($poLama, $rina, 359_000);
         self::assertCount(2, $this->addLine($poLama, $rina, 'Barang B', '8,50', 1, '15')['barang']);
         $list = self::json($this->call('GET', '/api/v1/open-po/' . $poLama['id'] . '/customer'))['data'];

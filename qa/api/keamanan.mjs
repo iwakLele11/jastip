@@ -549,7 +549,7 @@ await cek('SEC-X2', 'Rekap WA memuat payload sebagai teks polos di JSON (front-e
   const r = await admin.req('GET', `/open-po/${o.id}/keranjang/${c.id}/rekap`);
   harap(/^application\/json/.test(r.headers.get('content-type')), r.headers.get('content-type'));
   const t = r.json.data.teks;
-  harap(t.startsWith(`*REKAP JASTIP - ${x}*\nCustomer: ${x} (`) && t.includes(`\n1. ${x}\n`), t);
+  harap(t.startsWith(`*REKAP JASTIP - ${x}*\n${x} (`) && t.includes(`\n1. ${x}\n`), t);
 });
 
 bagian('M. Input berlebihan dan nilai batas validasi');
